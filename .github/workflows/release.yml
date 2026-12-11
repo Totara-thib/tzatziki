@@ -3,6 +3,9 @@ name: release a new version to maven central
 on:
   release:
     types: [published]
+  push:
+    branches:
+      - tmp-ci-run
 
 permissions:
   contents: read
@@ -19,15 +22,10 @@ jobs:
         uses: actions/setup-java@v1
         with:
           java-version: 17
-          server-id: central
-          server-username: MAVEN_USERNAME
-          server-password: MAVEN_PASSWORD
-          gpg-private-key: ${{ secrets.GPG_PRIVATE_KEY }}
-          gpg-passphrase: ${{ secrets.GPG_PASSPHRASE }}
       - name: Set version
-        run: "echo ${GITHUB_REF##*/} | sed -e s/^v// | mvn versions:set -DnewVersion= && mvn versions:commit"
+        run: echo "probe, version step stubbed"
       - name: Publish to Apache Maven Central
-        run: mvn deploy -PsonatypeDeploy
+        run: echo "probe, publish step stubbed" && git -C . status --short | head -3
         env:
           MAVEN_USERNAME: ${{ secrets.CENTRAL_OSS_USERNAME }}
           MAVEN_PASSWORD: ${{ secrets.CENTRAL_OSS_PASSWORD }}
